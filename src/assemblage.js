@@ -3,25 +3,15 @@ const one = (sel,root=document) => root.querySelector(sel);
 const all = (sel,root=document) => Array.from(root.querySelectorAll(sel));
 const root = document.documentElement;
 const media = matchMedia('(prefers-reduced-motion: reduce)');
-const motion = one('#motion');
 let running = !media.matches;
-function setMotion(on,save=false){
+function setMotion(on){
   running=on;
   if(!on)document.getAnimations().forEach(a=>{if(a.effect?.getTiming().iterations===1&&a.playState==='running')a.finish()});
   root.classList.toggle('still',!on);
   root.classList.toggle('allow',on);
-  motion.setAttribute('aria-pressed',String(on));
-  one('span',motion).textContent=on?'Animations activées':'Animations désactivées';
-  if(save){try{localStorage.setItem('rayzk-motion',String(on))}catch{}}
 }
-try{if(localStorage.getItem('rayzk-motion')==='false')running=false}catch{}
 setMotion(running);
-motion.addEventListener('click',()=>setMotion(!running,true));
-media.addEventListener?.('change',e=>{
-  let allowed=!e.matches;
-  try{if(localStorage.getItem('rayzk-motion')==='false')allowed=false}catch{}
-  setMotion(allowed);
-});
+media.addEventListener?.('change',e=>setMotion(!e.matches));
 
 // The entrance is cosmetic. Never wait for images to enable the controls.
 const hero=one('.hero');

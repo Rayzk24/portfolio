@@ -14,7 +14,7 @@ button{font:inherit;letter-spacing:inherit;padding:0;background:none;border:0}
 .skip{position:fixed;top:-100px;z-index:25;background:white;padding:15px}
 .skip:focus{top:10px}
 .top{position:sticky;top:0;z-index:10;padding-top:19px;pointer-events:none}
-.bar,.pill,.brand,nav,.label,.actions,.pin,.reviewHead,.switch,.quotes figcaption,.quotes a,summary,ul,li a,.contacts>a,.contacts button,footer,#motion{display:flex;align-items:center}
+.bar,.pill,.brand,nav,.label,.actions,.pin,.reviewHead,.switch,.quotes figcaption,.quotes a,summary,ul,li a,.contacts>a,.contacts button,footer{display:flex;align-items:center}
 .bar{width:min(93%,1300px);margin:auto;justify-content:space-between;pointer-events:auto;border:1px solid #ffffffea;border-radius:50px;padding:10px 11px 10px 29px;background:#ffffffda;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 5px 22px #14321d08,0 1px 2px #1735240b}
 .brand{font-weight:700;font-size:2rem;letter-spacing:-.075em;gap:7px;color:var(--green)}
 .brand .ico{width:1.13em;height:1.13em}
@@ -66,7 +66,7 @@ blockquote{font-size:clamp(1.2rem,1.94vw,1.7rem);line-height:1.38;letter-spacing
 .quotes figcaption{justify-content:space-between;margin-top:auto;gap:14px;flex-wrap:wrap}
 .quotes figcaption span span{color:#bfdece}
 .quotes a{gap:8px;color:#d4fba4;font-weight:700;min-height:44px}
-@media (hover:hover) and (pointer:fine){:root:not(.touch) .quotes a:hover,:root:not(.touch) footer>a:last-child:hover{text-decoration:underline}}
+@media (hover:hover) and (pointer:fine){:root:not(.touch) .quotes a:hover{text-decoration:underline}}
 .expert{display:grid;grid-template-columns:42% 51%;gap:7%;padding:118px 2%}
 .expert h2{margin:22px 0}
 .introText{font-size:1.16rem}
@@ -101,9 +101,6 @@ li .ico{width:1.08em;height:1.08em}
 .notice{position:absolute;left:0;top:calc(100% + 9px);color:var(--lime);font-size:.93rem}
 footer{border-top:1px solid #ffffff30;justify-content:space-between;padding:26px 2% 0;gap:14px}
 footer .brand{color:white;font-size:1.6rem}
-#motion,footer>a:last-child{gap:10px;font-size:.95rem;min-height:44px}
-#motion .ico{color:var(--lime)}
-#motion[aria-pressed=false] .ico{color:#bcbfbc}
 
 @media(max-width:1040px){
 :root{--w:91%}
@@ -181,7 +178,6 @@ li a{font-size:.85rem}
 .contact{padding:45px 5% 62px}
 .contacts{margin-top:24px}
 footer{flex-wrap:wrap;justify-content:space-between;padding-top:20px}
-#motion{order:3;width:100%;justify-content:center}
 }
 @media(max-width:480px){
 .bar{padding:6px 7px 6px 16px}
